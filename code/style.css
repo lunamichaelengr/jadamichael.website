@@ -1,0 +1,162 @@
+/*Link to night color palette: https://colorhunt.co/palette/00105b6061b6c9b5e0fcf9ec*/
+/*#00105B - Dark Purple*/
+/*#6061B6 - Purple*/
+/*#C9B5E0 - Light Purple*/
+/*#FCF9EC - Cream*/
+/*Link to day color palette: https://colorhunt.co/palette/0061998acff8f4eb6cffd444*/
+/*#006199 - Deep Blue*/
+/*#8ACFF8 - Sky Blue*/
+/*#F4EB6C - Sun Yellow*/
+/*FF933E - Sun Orange*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+@font-face {
+    font-family: Roboto Serif;
+    src: url(/fonts/Roboto_Serif/RobotoSerif-VariableFont_GRAD,opsz,wdth,wght.ttf);
+}
+
+@font-face {
+    font-family: Roboto Mono;
+    src: url(/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf);
+}
+
+:root {
+    --font-default: Roboto Serif;
+
+    --dark-purple: #00105B;
+    --purple: #6061B6;
+    --light-purple: #C9B5E0;
+    --cream: #FCF9EC;
+
+    --deep-blue: #006199;
+    --sky-blue: #8ACFF8;
+    --sun-yellow: #F4EB6C;
+    --sun-orange: #FF933E;
+
+}
+
+body {
+    font-family: var(--font-default);
+    color: var(--cream);
+    margin: 0;
+    background-color: var(--dark-purple);
+}
+
+#root {position: relative; z-index: 1;}
+
+/*#region Buttons*/
+
+.button {
+    cursor: pointer;
+    font-family: Roboto Mono;
+}
+
+.button.outside {
+    display: flex; flex-direction: row;
+    padding: 10px; margin-top: 15px; margin-bottom: 15px; gap: 10px;
+    background: var(--cream);
+    outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;
+    color: var(--dark-purple);
+    align-items: center; font-size: x-large;
+    border-radius: 3px;
+    transition: ease .2s;
+}
+
+.button.outside:hover {
+    transition: ease .1s;
+    transform: translate(0, -2px);
+    animation: pulse 1.25s linear infinite; animation-delay: .5s;
+}
+
+button.link {
+    display: flex;
+    flex-direction: row;
+    padding: 10px; margin-top: 15px; margin-bottom: 15px;
+    color: var(--cream);
+    transition: ease .1s;
+}
+
+button.link:hover {
+    color: var(--purple);
+    transition: .2s;
+}
+
+/*#endregion*/
+
+/*#region Animation*/
+
+.animate {animation-fill-mode: backwards;}
+
+.animate.raise {animation-name: animate-raise; animation-duration: .2s}
+
+@keyframes animate-raise {
+    0% {
+        opacity: 0;
+        transform: translate(0, 30px);
+    }
+    85% {
+        opacity: 1;
+        transform: translate(0, -10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(0, 0px);
+    }
+}
+
+.animate.pulse {animation-name: pulse;}
+
+@keyframes pulse {
+    0% {
+        outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;
+    }
+    20% {
+        outline: 2px rgba(252, 249, 236, 1) solid; outline-offset: 0;
+
+    }
+    100% {
+        outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;
+    }
+}
+
+/*#endregion*/
+
+/*#region Navigation*/
+
+.nav {
+    position: sticky;
+    top: 0;
+    align-items: center;
+    z-index: 100;
+    background: var(--dark-purple);
+}
+
+.navCenter {
+    max-width: 1500px;
+    margin: 0 auto;
+    height: 85px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.navMe {}
+
+.navPages {
+    margin-left: auto;
+    display:flex;
+    flex-direction: row;
+    gap: 30px;
+}
+
+.navLinks {
+    display:flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+/*#endregion*/
