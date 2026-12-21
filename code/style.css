@@ -1,4 +1,5 @@
 /*Link to night color palette: https://colorhunt.co/palette/00105b6061b6c9b5e0fcf9ec*/
+/*#10002d - Black Purple*/
 /*#00105B - Dark Purple*/
 /*#6061B6 - Purple*/
 /*#C9B5E0 - Light Purple*/
@@ -27,6 +28,7 @@ html {
 :root {
     --font-default: Roboto Serif;
 
+    --black-purple: #10002d;
     --dark-purple: #00105B;
     --purple: #6061B6;
     --light-purple: #C9B5E0;
@@ -55,6 +57,35 @@ main {align-items: center;}
 
 img.photo {
     border-radius: 30px;
+    margin: auto;
+    max-height: 100%;
+    filter: drop-shadow(2px 2px 6px var(--black-purple));
+}
+
+.reel {
+    display: flex;
+    width: 300px;
+    height: 450px;
+    margin: auto;
+}
+
+.child {
+    position: absolute;
+}
+
+.child.child1 {
+    animation: animate-reel 9s infinite 0s;
+
+}
+
+.child.child2 {
+    animation: animate-reel 9s infinite 3s;
+
+}
+
+.child.child3 {
+    animation: animate-reel 9s infinite 6s;
+
 }
 
 /*#endregion*/
@@ -64,6 +95,7 @@ img.photo {
 .button {
     cursor: pointer;
     font-family: Roboto Mono;
+    user-select: none;
 }
 
 .button.outside {
@@ -98,6 +130,7 @@ img.photo {
 
 .button.sneaky {
     font-family: Roboto Serif;
+    user-select: text;
     color: var(--cream);
     filter: drop-shadow(2px 2px 4px var(--cream));
     transition: ease .2s;
@@ -106,7 +139,7 @@ img.photo {
 
 .button.sneaky:hover {
     color: var(--purple);
-    animation: animate-sneakyLink 2s infinite;
+    filter: drop-shadow(2px 2px 4px var(--purple));
     transition: .1s;
 }
 
@@ -120,6 +153,7 @@ img.photo {
 
 .textBlock {
     display: flex;
+    flex-direction: column;
     padding: 20px;
     border-radius: 30px;
     margin: 20px
@@ -133,6 +167,11 @@ img.photo {
     inset 0 4px 20px rgba(255, 255, 255, 0.15);
 }
 
+.textBlock.center {
+    justify-content: center;
+    margin: auto;
+}
+
 #name {
     font-size: 100px;
     font-weight: bolder;
@@ -142,33 +181,54 @@ img.photo {
 }
 
 #title {
+    width: 680px;
     font-size: 40px;
     font-weight: bold;
     margin-right: auto;
 }
 
+#carmel {margin-top: 20px;}
+
 /*#endregion*/
+
+/*#region Font*/
+
+.font.header {font-size: 40px; font-weight: bold;}
+
+.font.paragraph {font-size: 25px;}
 
 /*#region Animation*/
 
 .animate {animation-fill-mode: backwards;}
 
-.animate.raise {animation-name: animate-raise; animation-duration: .2s}
+.animate.raise {
+    animation-name: animate-raise;
+    animation-duration: .5s;
+    animation-timing-function: ease;
+}
 
 @keyframes animate-raise {
     0% {
         opacity: 0;
-        transform: translate(0, 30px);
+        transform: translate(0, 50px);
     }
-    85% {
-        opacity: 1;
-        transform: translate(0, -10px);
-    }
+    /*85% {*/
+    /*    opacity: 1;*/
+    /*    transform: translate(0, -10px);*/
+    /*}*/
     100% {
         opacity: 1;
         transform: translate(0, 0px);
     }
 }
+
+.animate.delay-1 {animation-delay: .1s;}
+
+.animate.delay-2 {animation-delay: .15s;}
+
+.animate.delay-3 {animation-delay: .2s;}
+
+.animate.delay-4 {animation-delay: .25s;}
 
 .animate.pulse {animation-name: pulse;}
 
@@ -185,18 +245,16 @@ img.photo {
     100% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;}
 }
 
-.animate.sneakyLink {animation-name: animate-sneakyLink}
+.animate.photoReel {
+    animation-name: animate-reel;
+}
 
-@keyframes animate-sneakyLink {
-    0% {
-        filter: drop-shadow(1px 1px 3px var(--deep-blue));
-    }
-    50% {
-        filter: drop-shadow(2px 2px 4px var(--purple));
-    }
-    100% {
-        filter: drop-shadow(1px 1px 3px var(--deep-blue));
-    }
+@keyframes animate-reel {
+    0% {opacity: 1;}
+    2% {opacity: 0;}
+    66% {opacity: 0;}
+    69% {opacity: 1;}
+    100% {opacity: 1;}
 }
 
 /*#endregion*/
@@ -243,38 +301,57 @@ img.photo {
 
 .area {
     display: flex;
-    padding: 0 32px;
+    padding: 20px;
 }
 
 .area.center {
     max-width: 1500px;
     margin: 0 auto;
-}
-.area.row {
-    flex-direction: row;
+    justify-content: center;
 }
 
-.area.column {
-    flex-direction: column;
-}
+.area.row {flex-direction: row;}
+
+.area.column {flex-direction: column;}
 
 /*#endregion*/
 
 /*#region Background*/
 
-.background {
-    position: relative;
-}
+.background {position: relative;}
 
-.background.moonAnimation {
+.background.bganimation {background-size: 215px;}
+
+.background.bganimation.moon {
     background-image: url("/images/moonLoop.svg");
     background-color: var(--dark-purple);
-    background-size: 150px;
-    animation: moon-animation 180s linear infinite;
+    animation: moon-animation 240s linear infinite;
+}
+
+.background.bganimation.lines {
+    background-image: url("/images/linesLoop.svg");
+    background-color: var(--black-purple);
+    background-size: 100px;
+    animation: moon-animation 360s reverse linear infinite;
+}
+
+.background.bganimation.sun {
+    background-image: url("/images/sunLoop.svg");
+    /*background-image:*/
+    background-color: #356afc;
+    animation: moon-animation 260s reverse linear infinite;
+}
+
+.clip {
+    bottom: 0;
+    min-height: 240px;
+    width: 100%;
+
+    clip-path: polygon(
+            0% 5%, 5% 0%, 10% 5%, 15% 0%, 20% 5%, 25% 0%, 30% 5%, 35% 0%, 40% 5%, 45% 0%, 50% 5%,
+            55% 0%, 60% 5%, 65% 0%, 70% 5%, 75% 0%, 80% 5%, 85% 0%, 90% 5%, 95% 0%, 100% 5%,
+            100% 500%, 0% 500%
+    );
 }
 
 /*#endregion*/
-
-/*#region Portrait*/
-
-.portrait {padding: 20px;}
