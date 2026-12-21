@@ -3,6 +3,7 @@
 /*#6061B6 - Purple*/
 /*#C9B5E0 - Light Purple*/
 /*#FCF9EC - Cream*/
+/*#0c2598ff - Blue Purple*/
 /*Link to day color palette: https://colorhunt.co/palette/0061998acff8f4eb6cffd444*/
 /*#006199 - Deep Blue*/
 /*#8ACFF8 - Sky Blue*/
@@ -43,9 +44,20 @@ body {
     color: var(--cream);
     margin: 0;
     background-color: var(--dark-purple);
+    overflow-x: hidden;
 }
 
+main {align-items: center;}
+
 #root {position: relative; z-index: 1;}
+
+/*#region Images*/
+
+img.photo {
+    border-radius: 30px;
+}
+
+/*#endregion*/
 
 /*#region Buttons*/
 
@@ -62,26 +74,77 @@ body {
     color: var(--dark-purple);
     align-items: center; font-size: x-large;
     border-radius: 3px;
-    transition: ease .2s;
+    transition: ease .1s;
 }
 
 .button.outside:hover {
-    transition: ease .1s;
+    transition: ease .2s;
     transform: translate(0, -2px);
     animation: pulse 1.25s linear infinite; animation-delay: .5s;
 }
 
-button.link {
+.button.link {
     display: flex;
     flex-direction: row;
-    padding: 10px; margin-top: 15px; margin-bottom: 15px;
-    color: var(--cream);
+    padding: 5px; margin-top: 15px; margin-bottom: 15px;
+    color: var(--cream); font-size: x-large;
+    transition: ease .2s;
+}
+
+.button.link:hover {
+    color: var(--purple);
     transition: ease .1s;
 }
 
-button.link:hover {
+.button.sneaky {
+    font-family: Roboto Serif;
+    color: var(--cream);
+    filter: drop-shadow(2px 2px 4px var(--cream));
+    transition: ease .2s;
+    text-decoration: none;
+}
+
+.button.sneaky:hover {
     color: var(--purple);
-    transition: .2s;
+    animation: animate-sneakyLink 2s infinite;
+    transition: .1s;
+}
+
+.button.link.serif {
+    font-family: Roboto Serif;
+}
+
+/*#endregion*/
+
+/*#region Text Block*/
+
+.textBlock {
+    display: flex;
+    padding: 20px;
+    border-radius: 30px;
+    margin: 20px
+}
+
+
+.textBlock.glass {
+    backdrop-filter: blur(4px) saturate(105%);
+    background-color: rgba(255, 255, 255, .01);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1),
+    inset 0 4px 20px rgba(255, 255, 255, 0.15);
+}
+
+#name {
+    font-size: 100px;
+    font-weight: bolder;
+    margin-top: 20px;
+    margin-right: auto;
+    filter: drop-shadow(1px 1px 3px var(--cream));
+}
+
+#title {
+    font-size: 40px;
+    font-weight: bold;
+    margin-right: auto;
 }
 
 /*#endregion*/
@@ -109,16 +172,30 @@ button.link:hover {
 
 .animate.pulse {animation-name: pulse;}
 
-@keyframes pulse {
-    0% {
-        outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;
-    }
-    20% {
-        outline: 2px rgba(252, 249, 236, 1) solid; outline-offset: 0;
+.animate.moonAnimation {animation-name: moon-animation;}
 
+@keyframes moon-animation {
+    0% {background-position: 0;}
+    100% {background-position: 100%;}
+}
+
+@keyframes pulse {
+    0% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;}
+    20% {outline: 2px rgba(252, 249, 236, 1) solid; outline-offset: 0;}
+    100% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;}
+}
+
+.animate.sneakyLink {animation-name: animate-sneakyLink}
+
+@keyframes animate-sneakyLink {
+    0% {
+        filter: drop-shadow(1px 1px 3px var(--deep-blue));
+    }
+    50% {
+        filter: drop-shadow(2px 2px 4px var(--purple));
     }
     100% {
-        outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;
+        filter: drop-shadow(1px 1px 3px var(--deep-blue));
     }
 }
 
@@ -131,7 +208,8 @@ button.link:hover {
     top: 0;
     align-items: center;
     z-index: 100;
-    background: var(--dark-purple);
+    background-color: rgba(0, 16, 91, .8);
+    backdrop-filter: blur(5px);
 }
 
 .navCenter {
@@ -144,7 +222,7 @@ button.link:hover {
     gap: 60px;
 }
 
-.navMe {}
+.navMe {display: flex; flex-direction: row; gap: 15px}
 
 .navPages {
     margin-left: auto;
@@ -160,3 +238,43 @@ button.link:hover {
 }
 
 /*#endregion*/
+
+/*#region Area*/
+
+.area {
+    display: flex;
+    padding: 0 32px;
+}
+
+.area.center {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+.area.row {
+    flex-direction: row;
+}
+
+.area.column {
+    flex-direction: column;
+}
+
+/*#endregion*/
+
+/*#region Background*/
+
+.background {
+    position: relative;
+}
+
+.background.moonAnimation {
+    background-image: url("/images/moonLoop.svg");
+    background-color: var(--dark-purple);
+    background-size: 150px;
+    animation: moon-animation 180s linear infinite;
+}
+
+/*#endregion*/
+
+/*#region Portrait*/
+
+.portrait {padding: 20px;}
