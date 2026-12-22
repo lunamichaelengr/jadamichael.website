@@ -25,27 +25,27 @@ html {
     src: url(/fonts/Roboto_Mono/RobotoMono-VariableFont_wght.ttf);
 }
 
-:root {
-    --font-default: RobotoSerif;
+/*:root {*/
+/*    --font-default: RobotoSerif;*/
 
-    --black-purple: #10002d;
-    --dark-purple: #00105B;
-    --purple: #6061B6;
-    --light-purple: #C9B5E0;
-    --cream: #FCF9EC;
+/*    --black-purple: #10002d;*/
+/*    --dark-purple: #00105B;*/
+/*    --purple: #6061B6;*/
+/*    --light-purple: #C9B5E0;*/
+/*    --cream: #FCF9EC;*/
 
-    --deep-blue: #006199;
-    --sky-blue: #8ACFF8;
-    --sun-yellow: #F4EB6C;
-    --sun-orange: #FF933E;
+/*    --deep-blue: #006199;*/
+/*    --sky-blue: #8ACFF8;*/
+/*    --sun-yellow: #F4EB6C;*/
+/*    --sun-orange: #FF933E;*/
 
-}
+/*}*/
 
 body {
     font-family: var(--font-default);
-    color: var(--cream);
+    color: var(--color-font);
     margin: 0;
-    background-color: var(--dark-purple);
+    background-color: var(--color-bg);
     overflow-x: hidden;
 }
 
@@ -58,7 +58,7 @@ main {align-items: center;}
 img.photo {
     border-radius: 30px;
     max-height: 100%;
-    filter: drop-shadow(2px 2px 6px var(--black-purple));
+    filter: drop-shadow(2px 2px 6px var(--color-black));
 }
 
 .reel {
@@ -70,10 +70,10 @@ img.photo {
 }
 
 .reel:hover {
-    .reel {animation: pulse 1.25s linear infinite .15s;}
-    .child.child1 {animation: animate-reel 9s infinite 0s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
-    .child.child2 {animation: animate-reel 9s infinite 3s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
-    .child.child3 {animation: animate-reel 9s infinite 6s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
+    .reel {animation: pulse 3s linear infinite .15s;}
+    .child.child1 {animation: animate-reel 9s infinite 0s; filter: drop-shadow(2px 2px 6px var(--color-black));}
+    .child.child2 {animation: animate-reel 9s infinite 3s; filter: drop-shadow(2px 2px 6px var(--color-black));}
+    .child.child3 {animation: animate-reel 9s infinite 6s; filter: drop-shadow(2px 2px 6px var(--color-black));}
 }
 
 .child {
@@ -102,9 +102,9 @@ img.photo {
 .button.outside {
     display: flex; flex-direction: row;
     padding: 10px; margin-top: 15px; margin-bottom: 15px; gap: 10px;
-    background: var(--cream);
+    background: var(--color-font);
     outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;
-    color: var(--dark-purple);
+    color: var(--color-bg);
     align-items: center; font-size: x-large;
     border-radius: 3px;
     transition: ease .1s;
@@ -120,27 +120,27 @@ img.photo {
     display: flex;
     flex-direction: row;
     padding: 5px; margin-top: 15px; margin-bottom: 15px;
-    color: var(--cream); font-size: x-large;
+    color: var(--color-font); font-size: x-large;
     transition: ease .2s;
 }
 
 .button.link:hover {
-    color: var(--purple);
+    color: var(--color-link);
     transition: ease .1s;
 }
 
 .button.sneaky {
     font-family: RobotoSerif;
     user-select: text;
-    color: var(--cream);
-    filter: drop-shadow(2px 2px 4px var(--cream));
+    color: var(--color-font);
+    filter: drop-shadow(2px 2px 4px var(--color-font));
     transition: ease .2s;
     text-decoration: none;
 }
 
 .button.sneaky:hover {
-    color: var(--purple);
-    filter: drop-shadow(2px 2px 4px var(--purple));
+    color: var(--color-link);
+    filter: drop-shadow(2px 2px 4px var(--color-link));
     transition: .1s;
 }
 
@@ -180,10 +180,16 @@ img.photo {
 }
 
 .textBlock.glass {
-    backdrop-filter: blur(7px) saturate(105%);
+    backdrop-filter: blur(6px) saturate(105%);
     background-color: rgba(255, 255, 255, .01);
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1),
     inset 0 4px 20px rgba(255, 255, 255, 0.15);
+    transition: ease .3s;
+}
+
+.textBlock.glass:hover {
+    backdrop-filter: blur(10px) saturate(105%);
+    transition: ease .2s;
 }
 
 .textBlock.center {
@@ -191,10 +197,13 @@ img.photo {
     margin: auto;
 }
 
-.name {
+.pageTitle {
     font-size: 80px;
     font-weight: bolder;
-    filter: drop-shadow(1px 1px 3px var(--cream));
+}
+
+#name {
+    filter: drop-shadow(1px 1px 3px var(--color-font));
 }
 
 .title {
@@ -280,7 +289,7 @@ animate.photoReel {
     top: 0;
     align-items: center;
     z-index: 100;
-    background-color: rgba(0, 16, 91, .8);
+    background-color: var(--color-bg-rgba);
     backdrop-filter: blur(4px);
 }
 
@@ -327,6 +336,23 @@ animate.photoReel {
     justify-content: center;
 }
 
+.job {
+    width: 15px;
+    height: 145px;
+    background-color: var(--color-font);
+    border-radius: 30px;
+}
+
+.job.pulse {
+    position: absolute;
+    width: 15px;
+    animation: pulse 2s linear infinite;
+}
+
+.job.complete {
+    background-color: var(--color-sun);
+}
+
 /*#endregion*/
 
 /*#region Background*/
@@ -335,21 +361,29 @@ animate.photoReel {
 
 .bganimation.moon {
     background-image: url("/images/moonLoop.svg");
-    background-color: var(--dark-purple);
+    background-color: var(--color-bg);
     animation: moon-animation 240s linear infinite;
 }
 
 .bganimation.lines {
-    background-image: url("/images/linesLoop.svg");
-    background-color: var(--dark-purple);
-    filter: brightness(85%);
+    background-color: var(--color-bg);
+    filter: brightness(90%);
     background-size: 100px;
     animation: moon-animation 500s reverse linear infinite;
 }
 
+.bganimation.lines.night {
+    background-image: url(/images/linesLoopNight.svg);
+}
+
+.bganimation.lines.day {
+    background-image: url(/images/linesLoopDay.svg);
+}
+
+
 .bganimation.sun {
     background-image: url("/images/sunLoop.svg");
-    background-color: #356afc;
+    background-color: var(--color-bg);
     animation: moon-animation 260s reverse linear infinite;
 }
 
@@ -361,8 +395,8 @@ animate.photoReel {
     box-shadow: inset 0 1.5rem 2rem 0.25rem rgb(0 0 0 / 40%);
 
     clip-path: polygon(
-            0% 5%, 5% 0%, 10% 5%, 15% 0%, 20% 5%, 25% 0%, 30% 5%, 35% 0%, 40% 5%, 45% 0%, 50% 5%,
-            55% 0%, 60% 5%, 65% 0%, 70% 5%, 75% 0%, 80% 5%, 85% 0%, 90% 5%, 95% 0%, 100% 5%,
+            0% 25px, 5% 0, 10% 25px, 15% 0, 20% 25px, 25% 0, 30% 25px, 35% 0, 40% 25px, 45% 0, 50% 25px,
+            55% 0, 60% 25px, 65% 0, 70% 25px, 75% 0, 80% 25px, 85% 0, 90% 25px, 95% 0, 100% 25px,
             100% 500%, 0% 500%
     );
 }
