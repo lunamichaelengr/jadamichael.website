@@ -135,11 +135,12 @@ img.photo {
     color: var(--color-font);
     filter: drop-shadow(2px 2px 4px var(--color-font));
     transition: ease .2s;
-    text-decoration: none;
+    border-bottom: 2px var(--color-font) solid;
 }
 
 .button.sneaky:hover {
     color: var(--color-link);
+    border-bottom: 2px var(--color-link) solid;
     filter: drop-shadow(2px 2px 4px var(--color-link));
     transition: .1s;
 }
@@ -279,6 +280,11 @@ animate.photoReel {
     100% {opacity: 1;}
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .animation {
+        animation: none;
+    }
+}
 
 /*#endregion*/
 
@@ -336,15 +342,18 @@ animate.photoReel {
     justify-content: center;
 }
 
+.area.noPadding {
+    padding: 0;
+}
+
 .job {
     width: 15px;
-    height: 145px;
     background-color: var(--color-font);
     border-radius: 30px;
 }
 
 .job.pulse {
-    position: absolute;
+    height: 145px;
     width: 15px;
     animation: pulse 2s linear infinite;
 }
@@ -400,5 +409,4 @@ animate.photoReel {
             100% 500%, 0% 500%
     );
 }
-
 /*#endregion*/
