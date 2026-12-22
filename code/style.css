@@ -16,7 +16,7 @@ html {
 }
 
 @font-face {
-    font-family: Roboto Serif;
+    font-family: RobotoSerif;
     src: url(/fonts/Roboto_Serif/RobotoSerif-VariableFont_GRAD,opsz,wdth,wght.ttf);
 }
 
@@ -26,7 +26,7 @@ html {
 }
 
 :root {
-    --font-default: Roboto Serif;
+    --font-default: RobotoSerif;
 
     --black-purple: #10002d;
     --dark-purple: #00105B;
@@ -57,7 +57,6 @@ main {align-items: center;}
 
 img.photo {
     border-radius: 30px;
-    margin: auto;
     max-height: 100%;
     filter: drop-shadow(2px 2px 6px var(--black-purple));
 }
@@ -66,25 +65,27 @@ img.photo {
     display: flex;
     width: 225px;
     height: 338px;
+    transition: ease .2s;
+    border-radius: 30px;
+}
+
+.reel:hover {
+    .reel {animation: pulse 1.25s linear infinite .15s;}
+    .child.child1 {animation: animate-reel 9s infinite 0s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
+    .child.child2 {animation: animate-reel 9s infinite 3s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
+    .child.child3 {animation: animate-reel 9s infinite 6s; filter: drop-shadow(2px 2px 6px var(--black-purple));}
 }
 
 .child {
     position: absolute;
 }
 
-.child.child1 {
-    animation: animate-reel 9s infinite 0s;
-
-}
-
 .child.child2 {
-    animation: animate-reel 9s infinite 3s;
-
+    filter: none;
 }
 
 .child.child3 {
-    animation: animate-reel 9s infinite 6s;
-
+    filter: none;
 }
 
 /*#endregion*/
@@ -95,6 +96,7 @@ img.photo {
     cursor: pointer;
     font-family: Roboto Mono;
     user-select: none;
+    text-decoration: none;
 }
 
 .button.outside {
@@ -128,7 +130,7 @@ img.photo {
 }
 
 .button.sneaky {
-    font-family: Roboto Serif;
+    font-family: RobotoSerif;
     user-select: text;
     color: var(--cream);
     filter: drop-shadow(2px 2px 4px var(--cream));
@@ -143,24 +145,42 @@ img.photo {
 }
 
 .button.link.serif {
-    font-family: Roboto Serif;
+    font-family: RobotoSerif;
 }
 
 /*#endregion*/
 
+/*#region Text Margins*/
+
+.margin {}
+
+.margin.right {margin-right: auto;}
+
+.margin.bottom {margin-bottom: auto;}
+
+.margin.left {margin-left: auto;}
+
+.margin.top {margin-top: auto;}
+
+.margin.center {margin: 0 auto;}
+
+/*#endregion*/
+
 /*#region Text Block*/
+
+.mono {
+    font-family: Roboto Mono;
+}
 
 .textBlock {
     display: flex;
     flex-direction: column;
     padding: 20px;
     border-radius: 30px;
-    margin-right: auto;
 }
 
-
 .textBlock.glass {
-    backdrop-filter: blur(4px) saturate(105%);
+    backdrop-filter: blur(7px) saturate(105%);
     background-color: rgba(255, 255, 255, .01);
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1),
     inset 0 4px 20px rgba(255, 255, 255, 0.15);
@@ -171,24 +191,22 @@ img.photo {
     margin: auto;
 }
 
-span.name {
+.name {
     font-size: 80px;
     font-weight: bolder;
     filter: drop-shadow(1px 1px 3px var(--cream));
 }
 
-span.title {
+.title {
     font-size: 40px;
     font-weight: bold;
 }
 
-span.paragraph {font-size: 25px;}
+.paragraph {font-size: 25px;}
 
-span.little {font-size: 15px;}
+.little {font-size: 15px;}
 
 /*#endregion*/
-
-/*#region Font*/
 
 /*#region Animation*/
 
@@ -223,7 +241,7 @@ span.little {font-size: 15px;}
 
 .animate.delay-4 {animation-delay: .25s;}
 
-.animate.pulse {animation-name: pulse;}
+
 
 .animate.moonAnimation {animation-name: moon-animation;}
 
@@ -232,13 +250,15 @@ span.little {font-size: 15px;}
     100% {background-position: 100%;}
 }
 
+.animate.pulse {animation-name: pulse;}
+
 @keyframes pulse {
     0% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;}
     20% {outline: 2px rgba(252, 249, 236, 1) solid; outline-offset: 0;}
     100% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;}
 }
 
-.animate.photoReel {
+animate.photoReel {
     animation-name: animate-reel;
 }
 
@@ -250,6 +270,7 @@ span.little {font-size: 15px;}
     100% {opacity: 1;}
 }
 
+
 /*#endregion*/
 
 /*#region Navigation*/
@@ -260,7 +281,7 @@ span.little {font-size: 15px;}
     align-items: center;
     z-index: 100;
     background-color: rgba(0, 16, 91, .8);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(4px);
 }
 
 .navCenter {
@@ -273,7 +294,7 @@ span.little {font-size: 15px;}
     gap: 60px;
 }
 
-.navMe {display: flex; flex-direction: row; gap: 15px}
+.navMe {display: flex; flex-direction: row; gap: 15px; font: 35px RobotoSerif bolder;}
 
 .navPages {
     margin-left: auto;
@@ -295,47 +316,39 @@ span.little {font-size: 15px;}
 .area {
     display: flex;
     padding: 20px;
-}
-
-.area.center {
-    max-width: 1500px;
-    margin: 0 auto;
-    justify-content: center;
-}
-
-.area.vcenter {
-    align-items: center;
+    max-width: 1350px;
 }
 
 .area.row {flex-direction: row; gap: 20px;}
 
 .area.column {flex-direction: column; gap: 20px;}
 
+.area.justify-center {
+    justify-content: center;
+}
+
 /*#endregion*/
 
 /*#region Background*/
 
-.background {position: relative;}
+.bganimation {position: relative; background-size: 150px}
 
-.background.bganimation {background-size: 150px;}
-
-.background.bganimation.moon {
+.bganimation.moon {
     background-image: url("/images/moonLoop.svg");
     background-color: var(--dark-purple);
     animation: moon-animation 240s linear infinite;
 }
 
-.background.bganimation.lines {
+.bganimation.lines {
     background-image: url("/images/linesLoop.svg");
     background-color: var(--dark-purple);
     filter: brightness(85%);
     background-size: 100px;
-    animation: moon-animation 320s reverse linear infinite;
+    animation: moon-animation 500s reverse linear infinite;
 }
 
-.background.bganimation.sun {
+.bganimation.sun {
     background-image: url("/images/sunLoop.svg");
-    /*background-image:*/
     background-color: #356afc;
     animation: moon-animation 260s reverse linear infinite;
 }
