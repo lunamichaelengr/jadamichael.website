@@ -49,6 +49,10 @@ body {
     overflow-x: hidden;
 }
 
+::selection {
+    background: var(--color-accent); /* WebKit/Blink Browsers */
+}
+
 main {align-items: center;}
 
 #root {position: relative; z-index: 1;}
@@ -92,14 +96,14 @@ img.photo {
 
 /*#region Buttons*/
 
-.button {
+.btn {
     cursor: pointer;
     font-family: Roboto Mono;
     user-select: none;
     text-decoration: none;
 }
 
-.button.outside {
+.btn.newTab {
     display: flex; flex-direction: row;
     padding: 10px; margin-top: 15px; margin-bottom: 15px; gap: 10px;
     background: var(--color-font);
@@ -110,13 +114,13 @@ img.photo {
     transition: ease .1s;
 }
 
-.button.outside:hover {
+.btn.newTab:hover {
     transition: ease .2s;
     transform: translate(0, -2px);
     animation: pulse 1.25s linear infinite; animation-delay: .5s;
 }
 
-.button.link {
+.btn.page {
     display: flex;
     flex-direction: row;
     padding: 5px; margin-top: 15px; margin-bottom: 15px;
@@ -124,12 +128,17 @@ img.photo {
     transition: ease .2s;
 }
 
-.button.link:hover {
+.btn.page.current {
+    color: var(--color-link);
+    border-bottom: 1px solid var(--color-link);
+}
+
+.btn.page:hover {
     color: var(--color-link);
     transition: ease .1s;
 }
 
-.button.sneaky {
+.btn.link {
     font-family: RobotoSerif;
     user-select: text;
     color: var(--color-font);
@@ -138,32 +147,25 @@ img.photo {
     border-bottom: 2px var(--color-font) solid;
 }
 
-.button.sneaky:hover {
+.btn.link:hover {
     color: var(--color-link);
     border-bottom: 2px var(--color-link) solid;
     filter: drop-shadow(2px 2px 4px var(--color-link));
     transition: .1s;
 }
-
-.button.link.serif {
-    font-family: RobotoSerif;
-}
-
 /*#endregion*/
 
 /*#region Text Margins*/
 
-.margin {}
+.right {margin-right: auto;}
 
-.margin.right {margin-right: auto;}
+.bottom {margin-bottom: auto;}
 
-.margin.bottom {margin-bottom: auto;}
+.left {margin-left: auto;}
 
-.margin.left {margin-left: auto;}
+.top {margin-top: auto;}
 
-.margin.top {margin-top: auto;}
-
-.margin.center {margin: 0 auto;}
+.center {margin: 0 auto;}
 
 /*#endregion*/
 
@@ -173,14 +175,14 @@ img.photo {
     font-family: Roboto Mono;
 }
 
-.textBlock {
+.txt {
     display: flex;
     flex-direction: column;
     padding: 20px;
     border-radius: 30px;
 }
 
-.textBlock.glass {
+.txt.blur {
     backdrop-filter: blur(6px) saturate(105%);
     background-color: rgba(255, 255, 255, .01);
     box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1),
@@ -188,14 +190,13 @@ img.photo {
     transition: ease .3s;
 }
 
-.textBlock.glass:hover {
+.txt.blur:hover {
     backdrop-filter: blur(10px) saturate(105%);
     transition: ease .2s;
 }
 
-.textBlock.center {
-    justify-content: center;
-    margin: auto;
+.txt.sum {
+    max-width: 900px;
 }
 
 .pageTitle {
@@ -203,26 +204,25 @@ img.photo {
     font-weight: bolder;
 }
 
-#name {
-    filter: drop-shadow(1px 1px 3px var(--color-font));
-}
-
 .title {
     font-size: 40px;
     font-weight: bold;
 }
 
-.paragraph {font-size: 25px;}
+.pg {font-size: 25px;}
 
-.little {font-size: 15px;}
+
+#name {
+    filter: drop-shadow(1px 1px 3px var(--color-font));
+}
 
 /*#endregion*/
 
 /*#region Animation*/
 
-.animate {animation-fill-mode: backwards;}
+.anim {animation-fill-mode: backwards;}
 
-.animate.raise {
+.anim.raise {
     animation-name: animate-raise;
     animation-duration: .5s;
     animation-timing-function: ease;
@@ -243,24 +243,24 @@ img.photo {
     }
 }
 
-.animate.delay-1 {animation-delay: .1s;}
+.anim.delay-1 {animation-delay: .1s;}
 
-.animate.delay-2 {animation-delay: .15s;}
+.anim.delay-2 {animation-delay: .15s;}
 
-.animate.delay-3 {animation-delay: .2s;}
+.anim.delay-3 {animation-delay: .2s;}
 
-.animate.delay-4 {animation-delay: .25s;}
+.anim.delay-4 {animation-delay: .25s;}
 
 
 
-.animate.moonAnimation {animation-name: moon-animation;}
+.anim.moon {animation-name: moon-animation;}
 
 @keyframes moon-animation {
     0% {background-position: 0;}
     100% {background-position: 100%;}
 }
 
-.animate.pulse {animation-name: pulse;}
+.anim.pulse {animation-name: pulse;}
 
 @keyframes pulse {
     0% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 0;}
@@ -268,7 +268,7 @@ img.photo {
     100% {outline: 2px rgba(252, 249, 236, 0) solid; outline-offset: 8px;}
 }
 
-animate.photoReel {
+animate.reel {
     animation-name: animate-reel;
 }
 
@@ -338,11 +338,7 @@ animate.photoReel {
 
 .area.column {flex-direction: column; gap: 20px;}
 
-.area.justify-center {
-    justify-content: center;
-}
-
-.area.noPadding {
+.area.noPad {
     padding: 0;
 }
 
@@ -359,7 +355,7 @@ animate.photoReel {
 }
 
 .job.complete {
-    background-color: var(--color-sun);
+    background-color: var(--color-accent);
 }
 
 /*#endregion*/
@@ -374,6 +370,18 @@ animate.photoReel {
     animation: moon-animation 240s linear infinite;
 }
 
+.bganimation.sun {
+    background-image: url("/images/sunLoop.svg");
+    background-color: var(--color-bg);
+    animation: moon-animation 260s reverse linear infinite;
+}
+
+.bganimation.set {
+    background-image: url("/images/setLoop.svg");
+    background-color: var(--color-bg);
+    animation: moon-animation 260s linear infinite;
+}
+
 .bganimation.lines {
     background-color: var(--color-bg);
     filter: brightness(90%);
@@ -381,19 +389,16 @@ animate.photoReel {
     animation: moon-animation 500s reverse linear infinite;
 }
 
-.bganimation.lines.night {
+.lines.night {
     background-image: url(/images/linesLoopNight.svg);
 }
 
-.bganimation.lines.day {
+.lines.day {
     background-image: url(/images/linesLoopDay.svg);
 }
 
-
-.bganimation.sun {
-    background-image: url("/images/sunLoop.svg");
-    background-color: var(--color-bg);
-    animation: moon-animation 260s reverse linear infinite;
+.lines.set {
+    background-image: url("/images/linesLoopSet.svg"), linear-gradient(to bottom, var(--color-bg), var(--color-bg-end));
 }
 
 .clip {

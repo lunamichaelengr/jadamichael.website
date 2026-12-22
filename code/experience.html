@@ -9,17 +9,17 @@
             --font-default: RobotoSerif;
 
             --color-black: #006199;
-            /*--color-bg: #0c57d1;*/
             --color-bg: #981d00;
             --color-bg-rgba: rgba(152, 29, 0, .8);
             --color-link: #ff6100;
             --color-font: #FCF9EC;
-            --color-sun: #ff6100;
+            --color-accent: #ff6100;
         }
     </style>
 </head>
 <body>
     <div id="root">
+
         <header class="nav">
                 <span class="navCenter">
                     <span class="navMe">
@@ -27,39 +27,42 @@
                         Luna Michael
                     </span>
                     <span class="navPages">
-                        <a class="button link" href="index.html">
+                        <a class="btn page" href="index.html">
                             <span>Me</span>
                         </a>
-                        <a class="button link" href="experience.html">
+                        <a class="btn page current">
                             <span>Experience</span>
                         </a>
-                        <a class="button link">
+                        <a class="btn page" href="projects.html">
                             <span>Projects</span>
                         </a>
                     </span>
                     <span class="navLinks">
-                        <a class="button outside" href="mailto:luna.michael.engr@gmail.com" target="_blank"> <!--Gmail-->
+                        <a class="btn newTab" href="mailto:luna.michael.engr@gmail.com" target="_blank"> <!--Gmail-->
                             <img src="/images/iconEnvelopeDay.svg" alt="Gmail" width="30px">
                         </a>
-                        <a class="button outside" href="https://www.linkedin.com/in/luna-michael-b1668a40b/" target="_blank"> <!--linkedIn-->
+                        <a class="btn newTab" href="https://www.linkedin.com/in/luna-michael-b1668a40b/" target="_blank"> <!--linkedIn-->
                             <img src="/images/iconLinkedInDay.svg" alt="Linked In" width="30px">
                         </a>
-                        <a class="button outside" href="https://github.com/lunamichaelengr" target="_blank"> <!--GitHub-->
+                        <a class="btn newTab" href="https://github.com/lunamichaelengr" target="_blank"> <!--GitHub-->
                             <img src="/images/iconGitHubDay.svg" alt="GitHub" width="30px">
                         </a>
-                        <a class="button outside" href="/Luna%20Michael%20-%20Resume.pdf" target="_blank">
+                        <a class="btn newTab" href="/Luna%20Michael%20-%20Resume.pdf" target="_blank">
                             <img src="/images/iconDownloadDay.svg" width="30px">
                             <span>Resume</span>
                         </a>
                     </span>
                 </span>
         </header>
+
+
+
         <main class="bganimation sun">
-            <div class="area column margin center">
-                <div class="textBlock glass animate raise delay-1 margin right">
+            <div class="area column center">
+                <div class="txt blur anim raise delay-1 right">
                     <span class="pageTitle">Experience Timeline</span>
                 </div>
-                <div class="textBlock glass animate raise delay-2 margin right">
+                <div class="txt blur anim raise delay-2 right">
                     <span class="title">
                         Timeline of roles, internships, and jobs.<br>
                         It's short now, but growing steadily.
@@ -67,114 +70,118 @@
                 </div>
             </div>
             <div class="bganimation lines day clip">
-                <div class="area column margin center">
+                <div class="area column center">
                     <!--#region Co-Captain-->
                     <div class="area row">
-                        <div class="job animate raise delay-3"><div class="job animate pulse delay-3"></div></div>
-                        <div class="textBlock glass margin right animate raise delay-3">
+                        <div class="job anim raise delay-3"><div class="job anim pulse delay-3"></div></div>
+                        <div class="txt blur right anim raise delay-3">
                             <span class="title">Co-Captain</span>
-                            <span class="paragraph">BreakerBots<br>Leadership Role - 2025-Present</span>
+                            <span class="pg">BreakerBots<br>Leadership Role - 2025-Present</span>
                         </div>
                     </div>
-                    <div class="area row margin left">
-                        <div class="area column noPadding">
-                            <div class="textBlock glass margin left paragraph animate raise delay-4">
-                                In 2025 I was nominated and selected as Co-Captain. My role involves organization and management.<br>
-                                Often our team's direction, whether that be creating robots or performing outreach, is in my hands.<br>
+                    <div class="area row left">
+                        <div class="area column noPad">
+                            <div class="txt blur left pg sum anim raise delay-4">
+                                In 2025 I was nominated and selected as Co-Captain. My role involves organization and management.
+                                Often our team's direction, whether that be creating robots or performing outreach, is in my hands.
                             </div>
-                            <div class="textBlock glass margin left paragraph animate raise delay-4">
+                            <div class="txt blur left pg anim raise delay-4">
                                 Managing subteam relationships, maximizing co-operation
                             </div>
-                            <div class="textBlock glass margin left paragraph animate raise delay-4">
+                            <div class="txt blur left pg anim raise delay-4">
                                 Coordinating events, ensuring member safety and competitive success
                             </div>
-                            <div class="textBlock glass margin left paragraph animate raise delay-4">
+                            <div class="txt blur left pg anim raise delay-4">
                                 Leading by example, creating a safe learning environment for everyone
                             </div>
                         </div>
-                        <div class="job animate raise delay-4"></div>
+                        <div class="job anim raise delay-4"></div>
                     </div>
                     <!--#endregion-->
                     <!--#region Manufacturing Lead-->
-                    <div class="area row animate raise delay-4">
+                    <div class="area row anim raise delay-4">
                         <div class="job pulse delay-4"></div>
-                        <div class="textBlock glass margin right">
+                        <div class="txt blur right">
                             <span class="title">Manufacturing Lead</span>
-                            <span class="paragraph">BreakerBots<br>Leadership Role - 2026-Present</span>
+                            <span class="pg">BreakerBots<br>Leadership Role - 2026-Present</span>
                         </div>
                     </div>
-                    <div class="area row margin left">
-                        <div class="area column noPadding animate raise delay-4">
-                            <div class="textBlock glass margin left paragraph">
-                                In 2026 I was selected as my team's manufacturing lead. Throughout the 2026 season,<br>
-                                I had honed my manufacturing abilities, making me capable of leading our team's <br>
-                                machinists. I'm responsible for our subteam's organization and manufacturing efforts.
+                    <div class="area row left">
+                        <div class="area column noPad anim raise delay-4">
+                            <div class="txt blur left pg sum">
+                                In 2026 I was selected as my team's manufacturing lead. Throughout the 2026 season, I had honed my manufacturing
+                                abilities, making me capable of leading our team's machinists. I'm responsible for our subteam's organization
+                                and manufacturing efforts.
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 Manufacturing with routers, mills, laser-cutters, and 3D printers
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 Organizing CAM files, directing machinists, and inventorying stock
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 Receiving fabrication feedback, and giving material choice advice
                             </div>
                         </div>
-                        <div class="job animate raise delay-4"></div>
+                        <div class="job anim raise delay-4"></div>
                     </div>
                     <!--#endregion-->
                     <!--#region BIM Technician Intern-->
-                    <div class="area row animate raise delay-4">
+                    <div class="area row anim raise delay-4">
                         <div class="job complete"><div class="job complete"></div></div>
-                        <div class="textBlock glass margin right">
+                        <div class="txt blur right">
                             <span class="title">BIM Technician Intern</span>
-                            <span class="paragraph">Avixi<br>Internship - 2026</span>
+                            <span class="pg">Avixi<br>Internship - 2026</span>
                         </div>
                     </div>
-                    <div class="area row margin left">
-                        <div class="area column noPadding animate raise delay-4">
-                            <div class="textBlock glass margin left paragraph">
+                    <div class="area row left">
+                        <div class="area column noPad anim raise delay-4">
+                            <div class="txt blur left pg sum">
                                 <span>
                                     In 2026 I applied and was selected for a paid opportunity at
-                                    <a href="http://avixi.com" target="_blank" class="button sneaky">Avixi Inc.</a>
-                                    for June-July.<br>
-                                    My role was to manage BIM models in Autodesk Revit and turn them into digital twins<br> in
-                                    Autodesk Tandem. I also created a VR model in TwinMotion for a community project.
+                                    <a href="http://avixi.com" target="_blank" class="btn link">Avixi Inc.</a>
+                                    for June-July. My role was to manage BIM models in Autodesk
+                                    Revit and turn them into digital twins in Autodesk Tandem. I
+                                    also created a VR model in TwinMotion for a community project.
                                 </span>
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 Managing BIM models with Autodesk Revit
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 Creating digital twins from Revit models in Autodesk Tandem
                             </div>
-                            <div class="textBlock glass margin left paragraph">
+                            <div class="txt blur left pg">
                                 On-Site data collection for digital twins with Matterport Laser Scanner
                             </div>
                         </div>
-                        <div class="job animate raise delay-4"></div>
+                        <div class="job anim raise delay-4"></div>
                     </div>
                     <!--#endregion-->
                 </div>
             </div>
         </main>
-        <footer class="area justify-center column margin center">
-            <div class="area row margin center">
-                <div class="textBlock glass margin top bottom">
+
+
+
+        <footer class="area column center">
+            <div class="area row center">
+                <div class="txt blur top bottom">
                     <span class="title">Hit me up.</span>
                     <br>
-                    <a class="title button sneaky">luna.michael.engineering@gmail.com</a>
+                    <a class="title btn link">luna.michael.engineering@gmail.com</a>
                 </div>
-                <div class="textBlock glass margin top bottom">
+                <div class="txt blur top bottom">
                     <span class="mono">Luna Michael Pacific Grove, CA</span>
                 </div>
             </div>
-            <div class="margin center">
+            <div class="center">
                 <span class="mono">
                     No generative artificial intelligence was used in the making of this website.
                 </span>
             </div>
         </footer>
+
     </div>
 </body>
 </html>
